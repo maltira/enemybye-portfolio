@@ -19,6 +19,11 @@
   }
 }
 
+.fullThumbnail {
+  height: auto;
+  aspect-ratio: 1070 / 740;
+}
+
 .header {
   display: flex;
   justify-content: space-between;

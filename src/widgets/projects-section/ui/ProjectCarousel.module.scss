@@ -8,14 +8,58 @@
 
 .controls {
   display: flex;
-  justify-content: flex-end;
-  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   padding: 0 4px;
 }
 
+.position,
+.arrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.position {
+  @include font-tag-medium;
+  gap: 12px;
+  color: color-mix(in srgb, $text-secondary 74%, $surface);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  @include dark-theme {
+    color: $text-secondary;
+  }
+}
+
+.progress {
+  width: clamp(52px, 12vw, 104px);
+  height: 4px;
+  border-radius: $radius-full;
+  overflow: hidden;
+  background-color: color-mix(in srgb, $border 78%, $surface);
+
+  @include dark-theme {
+    background-color: $border;
+  }
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background-color: currentColor;
+  transition: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform $transition-fast;
+  }
+}
+
 .arrowButton {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
 
   border-radius: $radius-full;
   background-color: $surface-muted;
@@ -25,7 +69,7 @@
   justify-content: center;
 
   cursor: pointer;
-  transition: $transition-fast;
+  transition: background-color $transition-fast, transform $transition-fast, opacity $transition-fast;
 
   img {
     width: 18px;
@@ -45,7 +89,12 @@
     background-color: fade($text-secondary, 0.15);
   }
 
-  &.disabled {
+  &:focus-visible {
+    outline: 2px solid $text-secondary;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
     opacity: 0.3;
     pointer-events: none;
   }
@@ -57,9 +106,42 @@
   overflow-x: auto;
   scrollbar-width: none;
   padding: 8px 4px 16px 4px;
+  scroll-padding-inline: 4px;
+  scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
+
+  > * {
+    flex: 0 0 min(320px, calc(100% - 24px));
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  &[data-dragging] {
+    scroll-snap-type: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $text-secondary;
+    outline-offset: -2px;
+    border-radius: $radius-md;
+  }
 
   @media (max-width: 768px) {
     padding: 4px 0 12px 0;
+    scroll-padding-inline: 0;
   }
+}
+
+.skeletonTrack {
+  overflow: hidden;
+  scroll-snap-type: none;
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

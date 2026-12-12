@@ -1,6 +1,8 @@
 import type { Project } from '../model/types'
 import { LinkButton, Tag } from '@/shared/ui'
 import { githubGrayIcon, figmaIcon } from '@/shared/assets'
+import { cn } from '@/shared/lib'
+import { ProjectGallery } from './ProjectGallery'
 import { ProjectThumbnail } from './ProjectThumbnail'
 import styles from './ProjectDetails.module.scss'
 
@@ -9,16 +11,21 @@ interface ProjectDetailsProps {
 }
 
 export const ProjectDetails = ({ project }: ProjectDetailsProps) => {
+  const githubLabel = project.githubUrl?.endsWith('/releases/latest') ? `Скачать ${project.title}` : 'GitHub'
+  const sizes = '(max-width: 768px) calc(100vw - 72px), 616px'
+  const photoCount = (project.thumbnail ? 1 : 0) + (project.photos?.length ?? 0)
+  const isPromptGuard = project.id === 'prompt-guard'
+
   return (
     <div className={styles.details}>
       {/* Thumbnail */}
-      <div className={styles.thumbnailWrapper}>
-        <ProjectThumbnail
-          source={project.thumbnail}
-          sizes="(max-width: 768px) calc(100vw - 72px), 616px"
-          alt={project.title}
-        />
-      </div>
+      {photoCount > 1 ? (
+        <ProjectGallery key={project.id} project={project} sizes={sizes} />
+      ) : (
+        <div className={cn(styles.thumbnailWrapper, (project.id === 'veil' || isPromptGuard) && styles.fullThumbnail)}>
+          <ProjectThumbnail source={project.thumbnail} photo={project.photos?.[0]} sizes={sizes} alt={project.title} contain={isPromptGuard} />
+        </div>
+      )}
 
       {/* Header / Title */}
       <div className={styles.header}>
@@ -60,19 +67,20 @@ export const ProjectDetails = ({ project }: ProjectDetailsProps) => {
         </div>
       </div>
 
-      {/* Actions */}
-      <div className={styles.actions}>
-        {project.githubUrl && (
-          <LinkButton href={project.githubUrl} iconSrc={githubGrayIcon}>
-            GitHub
-          </LinkButton>
-        )}
-        {project.figmaUrl && (
-          <LinkButton href={project.figmaUrl} iconSrc={figmaIcon} iconTone="color">
-            Figma
-          </LinkButton>
-        )}
-      </div>
+      {(project.githubUrl || project.figmaUrl) && (
+        <div className={styles.actions}>
+          {project.githubUrl && (
+            <LinkButton href={project.githubUrl} iconSrc={githubGrayIcon}>
+              {githubLabel}
+            </LinkButton>
+          )}
+          {project.figmaUrl && (
+            <LinkButton href={project.figmaUrl} iconSrc={figmaIcon} iconTone="color">
+              Figma
+            </LinkButton>
+          )}
+        </div>
+      )}
     </div>
   )
 }

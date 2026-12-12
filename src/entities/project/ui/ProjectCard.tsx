@@ -1,4 +1,5 @@
 import type { KeyboardEvent } from 'react'
+import { Skeleton } from '@/shared/ui'
 import type { Project } from '../model/types'
 import { ProjectThumbnail } from './ProjectThumbnail'
 import { ProjectTags } from './ProjectTags'
@@ -28,7 +29,7 @@ export const ProjectCard = ({ project, onClick }: ProjectCardProps) => {
     >
       {/* Thumbnail */}
       <div className={styles.thumbnailWrapper}>
-        <ProjectThumbnail source={project.thumbnail} sizes="284px" alt={project.title} />
+        <ProjectThumbnail source={project.thumbnail} photo={project.photos?.[0]} sizes="284px" alt={project.title} />
       </div>
 
       {/* Content */}
@@ -48,3 +49,22 @@ export const ProjectCard = ({ project, onClick }: ProjectCardProps) => {
     </div>
   )
 }
+
+export const ProjectCardSkeleton = () => (
+  <div className={`${styles.card} ${styles.skeleton}`}>
+    <Skeleton className={`${styles.thumbnailWrapper} ${styles.skeletonCover}`} />
+    <div className={styles.content}>
+      <div className={styles.information}>
+        <Skeleton className={styles.skeletonTitle} />
+        <Skeleton className={styles.skeletonLine} />
+        <Skeleton className={styles.skeletonLine} />
+        <Skeleton className={styles.skeletonLine} />
+      </div>
+      <div className={styles.skeletonTags}>
+        <Skeleton />
+        <Skeleton />
+        <Skeleton />
+      </div>
+    </div>
+  </div>
+)

@@ -1,0 +1,92 @@
+.gallery {
+  display: grid;
+  gap: 8px;
+}
+
+.track {
+  display: flex;
+  gap: 8px;
+  aspect-ratio: 16 / 9;
+  overflow: auto hidden;
+  border-radius: $radius-md;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+  scroll-snap-align: start;
+
+  img[src='/projects/clinic-schedule-profile.webp'] {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+}
+
+.clinicTrack {
+  // use the clinic cover's ratio so every photo fits at the same height
+  aspect-ratio: 1280 / 689;
+
+  .slide img {
+    height: 100%;
+  }
+}
+
+.controls,
+.arrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.controls {
+  @include font-tag-medium;
+  justify-content: space-between;
+  color: color-mix(in srgb, $text-secondary, $text-muted 40%);
+  font-variant-numeric: tabular-nums;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-full;
+  background-color: $surface-muted;
+  transition: background-color $transition-fast;
+
+  img {
+    @include mono-icon;
+    width: 16px;
+    height: 16px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      background-color: fade($text-secondary, 0.1);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+}
+
+.track:focus-visible,
+.arrow:focus-visible {
+  outline: 2px solid $text-secondary;
+  outline-offset: 2px;
+}

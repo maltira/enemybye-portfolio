@@ -3,7 +3,12 @@ export interface ProjectThumbnailSource {
   large: string
 }
 
-export type ProjectCategory = 'Frontend' | 'Backend' | 'Full-stack'
+export interface ProjectPhoto {
+  url: string
+  alt?: string
+}
+
+export type ProjectCategory = 'Frontend' | 'Backend' | 'Full-stack' | 'ML'
 
 export interface Project {
   id: string
@@ -16,5 +21,6 @@ export interface Project {
   githubUrl?: string
   figmaUrl?: string
   thumbnail?: ProjectThumbnailSource
+  photos?: ProjectPhoto[]
   year: string
 }

@@ -1,4 +1,6 @@
-.PHONY: dev build preview up down restart logs clean
+.PHONY: dev build preview up down restart frontend logs clean
+
+COMPOSE := docker compose -f compose.yaml -f compose.dev.yaml
 
 dev:
 	@npm run dev
@@ -11,14 +13,17 @@ preview:
 
 # Docker Commands
 up:
-	@docker compose up -d --build
+	@$(COMPOSE) up -d --build
 
 down:
-	@docker compose down
+	@$(COMPOSE) down
 
 restart:
-	@docker compose down
-	@docker compose up -d --build
+	@$(COMPOSE) down
+	@$(COMPOSE) up -d --build
+
+frontend:
+	@npm run dev
 
 logs:
-	@docker compose logs -f $(c)
+	@$(COMPOSE) logs -f $(c)

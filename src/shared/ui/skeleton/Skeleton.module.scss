@@ -1,0 +1,26 @@
+.skeleton {
+  display: block;
+  background-color: $surface-muted;
+  border-radius: var(--skeleton-radius, #{$radius-full});
+
+  @media (prefers-reduced-motion: no-preference) {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-color: color-mix(in srgb, $surface-muted 84%, $text-secondary);
+      opacity: 0;
+      pointer-events: none;
+      animation: skeletonPulse 2.4s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes skeletonPulse {
+  50% {
+    opacity: 1;
+  }
+}
