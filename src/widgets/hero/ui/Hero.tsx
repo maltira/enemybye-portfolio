@@ -8,7 +8,7 @@ export const Hero = () => {
       {/* Avatar Section */}
       <div className={styles.avatarContainer}>
         <img className={styles.avatar} src={avatarImg} alt="Аватар enemybye" width={160} height={160} />
-        <p className={styles.author}>@enemybye.dev</p>
+        <p className={styles.author}>@enemybye</p>
       </div>
 
       {/* Title */}

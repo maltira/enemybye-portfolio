@@ -7,7 +7,7 @@ export const Footer = () => {
   return (
     <footer className={styles.footer}>
       <p className={styles.footerText}>
-        Built & designed by enemybye.dev
+        Built & designed by enemybye
       </p>
       <div className={styles.contactLinks}>
         <LinkButton href={SITE_CONFIG.telegram} iconSrc={telegramIcon} className={styles.contactLink}>Telegram</LinkButton>
